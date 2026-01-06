@@ -1,5 +1,7 @@
 # Application Garderies
 
+(CECI A ÉTÉ VIBE-CODÉ)
+
 Application PHP simple pour gérer des garderies (kindergartens) avec SQLite.
 
 ## Structure
