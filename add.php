@@ -1,8 +1,13 @@
 <?php
 require_once __DIR__ . '/models/Garderie.php';
+require_once __DIR__ . '/models/Detail.php';
+require_once __DIR__ . '/models/GarderieDetail.php';
 
 $error = '';
 $success = '';
+
+$detailModel = new Detail();
+$details = $detailModel->findAll();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
@@ -15,7 +20,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $garderie = new Garderie();
         try {
-            $garderie->create($name, $address, $description ?: null, $url ?: null);
+            $garderieId = $garderie->create($name, $address, $description ?: null, $url ?: null);
+            
+            // Save dynamic details
+            $garderieDetailModel = new GarderieDetail();
+            foreach ($details as $detail) {
+                $fieldName = 'detail_' . $detail['id'];
+                if (isset($_POST[$fieldName])) {
+                    $value = trim($_POST[$fieldName]);
+                    if ($value !== '') {
+                        $garderieDetailModel->setValue($detail['id'], $garderieId, $value);
+                    }
+                }
+            }
+            
             $success = 'Garderie ajoutée avec succès!';
             // Clear form
             $name = $address = $description = $url = '';
@@ -65,6 +83,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <label for="url">URL (site web)</label>
                 <input type="text" id="url" name="url" value="<?php echo htmlspecialchars($url ?? ''); ?>" placeholder="https://...">
             </div>
+
+            <?php if (!empty($details)): ?>
+                <div class="dynamic-details-section">
+                    <h2>Détails supplémentaires</h2>
+                    <?php foreach ($details as $detail): ?>
+                        <div class="form-group">
+                            <label for="detail_<?php echo $detail['id']; ?>">
+                                <?php echo htmlspecialchars($detail['value_name']); ?>
+                                <?php if (!empty($detail['value_description'])): ?>
+                                    <span class="field-hint">(<?php echo htmlspecialchars($detail['value_description']); ?>)</span>
+                                <?php endif; ?>
+                            </label>
+                            <?php if ($detail['value_type'] === 'yes/no'): ?>
+                                <select id="detail_<?php echo $detail['id']; ?>" name="detail_<?php echo $detail['id']; ?>">
+                                    <option value="">--</option>
+                                    <option value="yes">Oui</option>
+                                    <option value="no">Non</option>
+                                </select>
+                            <?php elseif ($detail['value_type'] === 'date'): ?>
+                                <input type="date" id="detail_<?php echo $detail['id']; ?>" name="detail_<?php echo $detail['id']; ?>">
+                            <?php else: ?>
+                                <input type="text" id="detail_<?php echo $detail['id']; ?>" name="detail_<?php echo $detail['id']; ?>">
+                            <?php endif; ?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
 
             <div class="actions">
                 <button type="submit" class="btn">Enregistrer</button>

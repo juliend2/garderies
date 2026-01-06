@@ -104,6 +104,8 @@ label {
 }
 
 input[type="text"],
+input[type="date"],
+select,
 textarea {
     width: 100%;
     padding: 12px;
@@ -113,12 +115,18 @@ textarea {
     font-family: inherit;
 }
 
+select {
+    background: white;
+    cursor: pointer;
+}
+
 textarea {
     resize: vertical;
     min-height: 100px;
 }
 
 input:focus,
+select:focus,
 textarea:focus {
     outline: none;
     border-color: #4CAF50;
@@ -223,6 +231,116 @@ textarea:focus {
 .empty-state p {
     font-size: 1.1em;
     margin-bottom: 20px;
+}
+
+/* Dynamic Details */
+.dynamic-details-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #eee;
+}
+
+.dynamic-details-section h2 {
+    font-size: 1.2em;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.field-hint {
+    font-weight: normal;
+    color: #999;
+    font-size: 0.9em;
+}
+
+.garderie-dynamic-details {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.dynamic-detail-item {
+    display: flex;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+}
+
+.detail-label {
+    font-weight: 500;
+    color: #555;
+    margin-right: 8px;
+    min-width: 120px;
+}
+
+.detail-value {
+    color: #333;
+}
+
+/* Details List */
+.details-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.detail-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    background: #fafafa;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.detail-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.detail-name {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.detail-type-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+.type-yes\/no {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.type-text {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.type-date {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.detail-description {
+    color: #666;
+    font-size: 0.9em;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+.detail-actions {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
 }
 
 /* Links */

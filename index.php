@@ -1,8 +1,10 @@
 <?php
 require_once __DIR__ . '/models/Garderie.php';
+require_once __DIR__ . '/models/GarderieDetail.php';
 
 $garderie = new Garderie();
 $garderies = $garderie->findAll();
+$garderieDetailModel = new GarderieDetail();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -16,7 +18,10 @@ $garderies = $garderie->findAll();
     <div class="container container-list">
         <div class="header">
             <h1>Garderies</h1>
-            <a href="add.php" class="btn">+ Ajouter une garderie</a>
+            <div>
+                <a href="add.php" class="btn">+ Ajouter une garderie</a>
+                <a href="details.php" class="btn btn-secondary" style="margin-left: 10px;">Gérer les champs</a>
+            </div>
         </div>
 
         <?php if (empty($garderies)): ?>
@@ -36,6 +41,27 @@ $garderies = $garderie->findAll();
                         <?php if (!empty($g['url'])): ?>
                             <div class="garderie-url">
                                 <a href="<?php echo htmlspecialchars($g['url']); ?>" target="_blank">Visiter le site web</a>
+                            </div>
+                        <?php endif; ?>
+                        <?php 
+                        $dynamicDetails = $garderieDetailModel->getValuesForGarderie($g['id']);
+                        if (!empty($dynamicDetails)): 
+                        ?>
+                            <div class="garderie-dynamic-details">
+                                <?php foreach ($dynamicDetails as $dd): ?>
+                                    <div class="dynamic-detail-item">
+                                        <span class="detail-label"><?php echo htmlspecialchars($dd['value_name']); ?>:</span>
+                                        <span class="detail-value">
+                                            <?php 
+                                            if ($dd['value_type'] === 'yes/no') {
+                                                echo $dd['value'] === 'yes' ? 'Oui' : ($dd['value'] === 'no' ? 'Non' : '');
+                                            } else {
+                                                echo htmlspecialchars($dd['value']);
+                                            }
+                                            ?>
+                                        </span>
+                                    </div>
+                                <?php endforeach; ?>
                             </div>
                         <?php endif; ?>
                         <div class="garderie-actions">
